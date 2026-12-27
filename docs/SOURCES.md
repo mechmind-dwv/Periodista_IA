@@ -11,7 +11,7 @@
 |---|---|
 | Acceso | API pública de datos abiertos, sin clave. Solo método `GET` (otros devuelven 403). |
 | Sumario diario | `https://boe.es/datosabiertos/api/boe/sumario/AAAAMMDD` |
-| Formatos | JSON o XML mediante la cabecera `Accept`. El tipo JSON (`application/json`) se **asume**: la documentación consultada solo ejemplifica `application/xml`. |
+| Formatos | JSON o XML mediante la cabecera `Accept`. `Accept: application/json` **confirmado con una ejecución real el 2026-12-27** (sumario del 2026-12-23: 289 ítems con la estructura documentada). |
 | Estructura JSON | `status` + `data.sumario.diario[].seccion[].departamento[]` → `epigrafe[]` → `item` (o `item` directo bajo el departamento). Cada ítem: `identificador`, `titulo`, `url_pdf`, `url_html`, `url_xml`. |
 | Días sin sumario | La API responde 404; el recolector lo trata como "no hay publicación". |
 | Límites de frecuencia | **No documentados** en las páginas consultadas. Se aplica un mínimo de 1 s entre peticiones y se respeta `robots.txt`. |
@@ -38,7 +38,8 @@ El texto está en `periodista_ia.collectors.boe.ATTRIBUTION` y **todo dossier qu
 ### Cómo se verificó y qué falta
 
 - Las páginas se leyeron con una herramienta que a veces devuelve **copia almacenada** (fecha de obtención desconocida) y **no pudo leer `robots.txt`** de `boe.es`. Por eso el recolector **comprueba `robots.txt` en cada ejecución y no descarga si no puede leerlo**.
-- Pendiente: confirmar el tipo MIME JSON y los límites de frecuencia reales ejecutando el recolector contra la API real desde la máquina del mantenedor, y revisar el aviso legal con un abogado antes de publicar.
+- Confirmado el 2026-12-27 desde la máquina del mantenedor: `robots.txt` de `boe.es` legible y sin bloquear la API, y el sumario real se descarga, se archiva y se parsea.
+- Pendiente: los límites de frecuencia reales siguen sin documentarse (se mantiene 1 s entre peticiones), y el aviso legal debe revisarlo un abogado antes de publicar.
 
 ## BDNS — Base de Datos Nacional de Subvenciones ⏳ (sin verificar)
 
