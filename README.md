@@ -16,7 +16,7 @@ This project is at the **design stage**. Nothing below the first row exists as w
 | Area | Real status |
 |---|---|
 | Vision, methodology, ethics | ✅ Written ([`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)) |
-| Collectors (official sources) | ❌ Not started |
+| Collectors (official sources) | 🟡 BOE prototype (daily summary + document XML) behind a polite fetcher (allowlist, robots.txt fail-closed, rate limit); other sources not started — see [`docs/SOURCES.md`](docs/SOURCES.md) |
 | Evidence vault (SHA-256, append-only log, integrity check, quote verification) | 🟡 Prototype with tests (`src/periodista_ia/vault.py`); archive snapshots not yet |
 | Findings model (certainty labels, mandatory citations, no guilt language G3–G6, human reviewer gate) | 🟡 Prototype with tests (`src/periodista_ia/findings.py`) |
 | Entity extraction | ❌ Not started |
@@ -24,7 +24,7 @@ This project is at the **design stage**. Nothing below the first row exists as w
 | Scoring / explainable alerts | ❌ Not started (concepts reusable from `Inspector_IA`) |
 | Human review queue | ❌ Not started |
 | Scheduler (24/7 runs) | ❌ Not started |
-| Test suite | 🟡 46 tests for vault and findings; CI fails if no tests are collected — **tests come first** (see Roadmap) |
+| Test suite | 🟡 84 tests (vault, findings, fetcher, BOE collector; no test touches the network); CI fails if no tests are collected — **tests come first** (see Roadmap) |
 | Legal review (GDPR, honour, presumption of innocence) | ❌ Pending, needs a qualified lawyer |
 
 Status is updated in the same PR that changes any module.

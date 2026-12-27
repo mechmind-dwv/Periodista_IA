@@ -16,7 +16,7 @@ El proyecto está en **fase de diseño**. Nada por debajo de la primera fila exi
 | Área | Estado real |
 |---|---|
 | Visión, metodología, ética | ✅ Escritas ([`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)) |
-| Recolectores (fuentes oficiales) | ❌ Sin empezar |
+| Recolectores (fuentes oficiales) | 🟡 Prototipo del BOE (sumario diario + XML de documentos) sobre un descargador educado (allowlist, `robots.txt` con fallo cerrado, límite de frecuencia); resto de fuentes sin empezar — ver [`docs/SOURCES.md`](docs/SOURCES.md) |
 | Bóveda de evidencias (SHA-256, registro solo-añadir, verificación de integridad y de citas) | 🟡 Prototipo con tests (`src/periodista_ia/vault.py`); aún sin snapshots de archivo |
 | Modelo de hallazgos (etiquetas de certeza, citas obligatorias, sin lenguaje de culpa en G3–G6, requisito de revisor humano) | 🟡 Prototipo con tests (`src/periodista_ia/findings.py`) |
 | Extracción de entidades | ❌ Sin empezar |
@@ -24,7 +24,7 @@ El proyecto está en **fase de diseño**. Nada por debajo de la primera fila exi
 | Puntuación / alertas explicables | ❌ Sin empezar (conceptos reutilizables de `Inspector_IA`) |
 | Cola de revisión humana | ❌ Sin empezar |
 | Planificador (ejecución 24/7) | ❌ Sin empezar |
-| Suite de tests | 🟡 46 tests de bóveda y hallazgos; la CI falla si no se recogen tests — **los tests van primero** (ver Hoja de ruta) |
+| Suite de tests | 🟡 84 tests (bóveda, hallazgos, descargador y recolector del BOE; ningún test toca la red); la CI falla si no se recogen tests — **los tests van primero** (ver Hoja de ruta) |
 | Revisión legal (RGPD, honor, presunción de inocencia) | ❌ Pendiente, requiere abogado cualificado |
 
 El estado se actualiza en el mismo PR que cambie cualquier módulo.
