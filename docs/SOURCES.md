@@ -1,6 +1,6 @@
 # 📚 Fuentes — estado de verificación
 
-> Regla del proyecto: ninguna fuente se integra sin documentar antes disponibilidad, acceso, condiciones de reutilización y datos personales que contiene.
+> Regla del proyecto: ninguna fuente se integra sin documentar antes disponibilidad, acceso, condiciones de reutilización y datos personales que contiene. **Primero se verifica, después se implementa.**
 > **Las condiciones pueden cambiar sin aviso. Revisar antes de cada despliegue y cuando falle un recolector.**
 
 Última verificación: **2026-12-27**.
@@ -41,9 +41,29 @@ El texto está en `periodista_ia.collectors.boe.ATTRIBUTION` y **todo dossier qu
 - Confirmado el 2026-12-27 desde la máquina del mantenedor: `robots.txt` de `boe.es` legible y sin bloquear la API, y el sumario real se descarga, se archiva y se parsea.
 - Pendiente: los límites de frecuencia reales siguen sin documentarse (se mantiene 1 s entre peticiones), y el aviso legal debe revisarlo un abogado antes de publicar.
 
-## BDNS — Base de Datos Nacional de Subvenciones ⏳ (sin verificar)
+## BDNS — Base de Datos Nacional de Subvenciones 🟡 (verificada en parte; sin recolector)
 
-Se han localizado la ficha en el catálogo de datos.gob.es y especificaciones de servicios web en la Oficina Virtual del Ministerio de Hacienda, pero **no se ha confirmado** que exista una API REST pública abierta, su formato ni sus condiciones de reutilización. No se escribe código hasta verificarlo.
+| Aspecto | Resultado | Fuente |
+|---|---|---|
+| Acceso | API-REST pública, "público e irrestricto", en JSON, documentada con Swagger. Desde nov. 2023 cubre todos los conjuntos del portal. Cada petición queda registrada (IP, fecha, URL). | Guía oficial del SNPSAP v2023 (Ministerio de Hacienda), pp. 39-40 |
+| Endpoints | Base `https://www.infosubvenciones.es/bdnstrans/api`. Todos `GET`: `/convocatorias/ultimas`, `/convocatorias/busqueda`, `/convocatorias?numConv=`, `/concesiones/busqueda`, `/ayudasestado/busqueda`, `/minimis/busqueda`, `/planesestrategicos/busqueda`. Paginación con `page` (desde 0) y `pageSize`. Especificación OpenAPI en `/bdnstrans/estaticos/doc/snpsap-api.json`. | **No oficial:** issue de GitHub de un tercero (spain-os/spain-api-atlas #36, verificada por su autora el 2026-09-30) |
+| Reutilización | Comercial y no comercial. Citar «Origen de los datos: Intervención General de la Administración del Estado». Prohibido desnaturalizar el sentido de la información. | Guía oficial, pp. 4-5 |
+| **Datos personales** | Los datos personales solo pueden reutilizarse para **controlar a los gestores públicos** o con fines históricos, estadísticos o científicos **tras disociarlos** (p. 4). No se publican categorías especiales (arts. 9 y 10 RGPD) ni datos de personas en situación de especial protección (p. 3). | Guía oficial |
+| Plazos de publicación | Personas **jurídicas**: 4 años naturales tras el año de concesión. Personas **físicas**: el año de concesión y el siguiente (pp. 4, 8, 26). Los datos se retiran del portal al caducar. | Guía oficial |
+| Límites | La portada muestra las últimas 10.000 convocatorias (p. 7). Límites de frecuencia **no documentados**; se pide evitar sondeos intensivos. | Guía oficial / fuente comunitaria |
+
+### Reglas de diseño que se derivan (obligatorias antes de escribir el recolector de concesiones)
+
+1. **Solo personas jurídicas.** Periodista_IA no almacena ni procesa concesiones a personas físicas. Cumple el principio "cargo público, no vida privada" y evita conservar datos que el portal ya habría retirado.
+2. **La bóveda es solo-añadir y no permite borrar.** Por eso ningún dato de persona física puede entrar en ella, y antes de producción hay que diseñar un procedimiento de retirada/rectificación para los datos de personas jurídicas y cargos públicos.
+3. **El filtro de personas físicas debe existir y tener tests antes** de que ningún recolector guarde datos de beneficiarios.
+4. Hasta entonces, la herramienta de sondeo (`tools/probe_bdns.py`) imprime solo la **estructura** (campos y tipos) y no guarda respuestas de datos.
+
+### Cómo se verificó y qué falta
+
+- La guía oficial se leyó con una herramienta que devuelve **copia almacenada** (obtenida el 2026-12-04). La lista de endpoints procede de una **fuente comunitaria no oficial**; no se usó el PDF de "Buenas prácticas" que apareció, porque estaba alojado en un proxy de terceros y no en el dominio oficial.
+- **No se pudo leer** el aviso legal oficial de infosubvenciones.es ni su `robots.txt`.
+- Pendiente de comprobar en ejecución real: `robots.txt`, campos reales de las respuestas (en especial cómo distinguir persona jurídica de física), si `totalElements: 10000` es un tope de la API, límites de frecuencia, y comportamiento ante el *User-Agent*.
 
 ## Resto de candidatas (sin empezar)
 
